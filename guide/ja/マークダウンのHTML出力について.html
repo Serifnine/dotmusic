@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>マークダウンのHTML出力について.dme</title>
+  <!-- 1. CDNからCodiconsのCSSを読み込む -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vscode/codicons/dist/codicon.css"/>
+</head>
+<!--<body class="standalone">-->
+<body >
+  <!--<h1 class="doc-title">マークダウンのHTML出力について.dme</h1>-->
+  
+        <section class="cell markup-cell">
+          <div class="cell-meta">Markdown #1</div>
+          <div class="markup-body"><h1>HTML出力について</h1>
+<p>一つのノートブック（拡張子.dmeのファイル）は、コードセルやマークダウンセルをひとまとめにしてHTML出力できます。コマンドパレットから<code>Export as an HTML file</code>を選び、CSS付きかそうでないかを選んで出力します。CSSのデザインはこのページと同様になります。</p>
+<nav class="toc"><ol><li><a href="#c1-コードセルの表示">コードセルの表示</a><ol></ol></li><li><a href="#c3-マークダウンセルの解釈">マークダウンセルの解釈</a><ol><li><a href="#c3-見出し-目次-段落-改行">見出し（目次）・段落・改行</a><ol></ol></li><li><a href="#c3-文字装飾">文字装飾</a><ol></ol></li><li><a href="#c3-テーブル-表-リスト-リンク">テーブル（表）・リスト・リンク</a><ol></ol></li><li><a href="#c3-引用-コード">引用・コード</a><ol></ol></li><li><a href="#c3-水平線-センタリング">水平線・センタリング</a><ol></ol></li></ol></li></ol></nav>
+<h2 id="c1-コードセルの表示">コードセルの表示</h2>
+<p>コードセルの内容はHTMLのコードブロックとして、譜面が表示されているときはそのSVG画像付きで、出力されます。表示を消せば出力されません。</p></div>
+        </section>
+      
+
+        <section class="cell code-cell">
+          <div class="cell-meta">Code [2] · dotmusic</div>
+          <pre class="code-block"><code>vz(4) 0.</code></pre>
+          <div class="outputs"><div class="output-html">
+				<svg width="700px" height="65px" xmlns="http://www.w3.org/2000/svg" style="background-color:#fcfcfc">
+				
+				<svg x="20" y="0" width="658" height="5" viewBox="0 0 700 5" preserveAspectRatio="none"></svg>
+				
+				<svg x="0" y="6.2" width="700" height="58.8" viewBox="0 0 700 58.8" preserveAspectRatio="none"><text x="6" y="39" font-size="13px" stroke="gray"  fill="gray" text-anchor="start"> 4</text></svg>
+	
+				<svg x="20" y="6.2" width="658" height="58.8" viewBox="0 -13 15360 73.8" preserveAspectRatio="none">
+					<rect x="0" y="23.333333333333332" width="3840" height="16.666666666666668" fill="gray" fill-opacity="0" transform="translate(0 0)"/>
+				<line x1="0" y1="40" x2="3840" y2="40" style="stroke-width:1; stroke:gray;"/>
+
+				<line x1="0" y1="23.333333333333332" x2="3840" y2="23.333333333333332" style="stroke-width:1; stroke-dasharray:60;stroke:gray;"/>
+			
+					<line x1="25" y1="0" x2="25" y2="40" stroke="gray" stroke-width="50" transform="translate(0 0)"/>
+
+					<text x="3625" y="51" font-size="8pt" textLength="240" lengthAdjust="spacingAndGlyphs" fill="black">1</text>
+					<line x1="985" y1="0" x2="985" y2="40" stroke="gray" stroke-dasharray="3" stroke-width="30" transform="translate(0 0)"/>
+					<line x1="1945" y1="0" x2="1945" y2="40" stroke="gray" stroke-dasharray="3" stroke-width="30" transform="translate(0 0)"/>
+					<line x1="2905" y1="0" x2="2905" y2="40" stroke="gray" stroke-dasharray="3" stroke-width="30" transform="translate(0 0)"/>
+						<line x1="3865" y1="0" x2="3865" y2="40" stroke="gray"  stroke-width="50" transform="translate(0 0)"/>
+					
+						<line x1="3769" y1="0" x2="3769" y2="40" stroke="gray" stroke-width="20" transform="translate(0 0)"/>
+
+						<line x1="3825" y1="0" x2="3825" y2="40" stroke="gray"  stroke-width="40" transform="translate(0 0)"/>
+						<polygon points="25 40, 145 37, 955 40, 145 43"  stroke="black" fill="#fff" stroke-width="1.5" fill-opacity="0"/><text x="5" y="33" font-size="8pt" stroke="black" textLength="0" lengthAdjust="spacingAndGlyphs"></text></svg>
+				<svg x="20" y="65" width="658" height="0" viewBox="0 0 700 0" preserveAspectRatio="none">			
+			</svg></svg></div></div>
+        </section>
+      
+
+        <section class="cell markup-cell">
+          <div class="cell-meta">Markdown #3</div>
+          <div class="markup-body"><h2 id="c3-マークダウンセルの解釈">マークダウンセルの解釈</h2>
+<p>マークダウンセルの内容は、基本的に通常のマークダウンとして解釈されますが、以下に記すように、いくつか独自に定義した記法もあります。VSCodeのマークダウン表示とは異なる点があるので注意してください。</p>
+<h3 id="c3-見出し-目次-段落-改行">見出し（目次）・段落・改行</h3>
+<p>行頭に<code># </code>（#1～6個と半角スペース）を置くと見出し（&lt;h1&gt;～&lt;h6&gt;）になります。<br><code>## </code>と<code>### </code>の見出しについては、マークダウンセル内に<code>tableofcontents</code>と書いた場所に目次が自動生成されます（独自定義）。同じセル中で<code>### </code>のあとに<code>## </code>があると、<code>## </code>が目次の項目として認識されなくなるので、その場合は新しいセルで<code>## </code>から始めてください。</p>
+<p>空行を入れると段落が分かれます。<br>また、段落内の空行を入れない改行は、単なる改行<code>&lt;br&gt;</code>として反映されます（独自定義）。</p>
+<h3 id="c3-文字装飾">文字装飾</h3>
+<table><thead><tr><th>文字装飾</th><th>記法</th><th>備考</th></tr></thead><tbody><tr><td><strong>太字</strong></td><td><code>**テキスト**</code></td><td></td></tr><tr><td><em>斜体</em></td><td><code>*テキスト*</code> <code>_テキスト_</code></td><td></td></tr><tr><td><strong><em>太字＋斜体</em></strong></td><td><code>***テキスト***</code></td><td></td></tr><tr><td><span style="color:red;">色</span> <span style="color:yellowgreen;">文字</span> (独自定義)</td><td><code>****&quot;red&quot;色****</code> <code>****&quot;#9acd32&quot;文字****</code></td><td>色の指定がないとき直前の指定を踏襲</td></tr></tbody></table>
+<h3 id="c3-テーブル-表-リスト-リンク">テーブル（表）・リスト・リンク</h3>
+<p><code>|</code>で区切ったヘッダ行と、その次の区切り行（<code>| --- | --- |</code>など）、続くデータ行を書くことで、</p>
+<p><div class="code-block"><pre><code>|リスト名|記法|
+|---|---|
+|箇条書き|行頭に`* `か`- `または`+ `と置く（いずれかの記号と半角スペース）|
+|番号付きリスト|行頭に`1. `を置く（半角数字とピリオドと半角スペース。数字は何でもよい）|</code></pre></div></p>
+<p>次のようなテーブル（表）ができます。</p>
+<table><thead><tr><th>リスト名</th><th>記法</th></tr></thead><tbody><tr><td>箇条書き</td><td>行頭に<code>* </code>か<code>- </code>または<code>+ </code>と置く（いずれかの記号と半角スペース）</td></tr><tr><td>番号付きリスト</td><td>行頭に<code>1. </code>を置く（半角数字とピリオドと半角スペース。数字は何でもよい）</td></tr></tbody></table>
+<p>リストは行頭のインデントを変えることで、深い階層や両リストの混在も表現できます。</p>
+<ul>
+<li>リンクは<code>[表示テキスト](URL)</code>の形式で書きます。</li>
+<ol>
+<li><code>[Google](https://www.google.com/)</code> <a href="https://www.google.com/" target="_blank" rel="noopener noreferrer">Google</a></li>
+<li><code>[GitHub](https://github.co.jp/)</code> <a href="https://github.co.jp/" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+</ol>
+</ul>
+<h3>引用・コード</h3>
+<p>引用を示す場合は行頭に<code>&gt;</code>を付けます。</p>
+<blockquote><p>引用ブロックの<br>サンプルです。</p></blockquote>
+<p>文中の短いコードや記号はバッククォートで囲みます（例：<code>0.2.4.</code>）。囲まれた範囲内の記号は装飾されません。<br>三つのバッククォート（```）で挟んだ行は、コードブロックとして表示されます。<br><div class="code-block"><pre><code>// コードブロックの例
+tempo(100) 0.2.4.5.</code></pre></div></p>
+<h3>水平線・センタリング</h3>
+<p>独立した行に <code>---</code>（または <code>***</code>、<code>___</code>）で水平線。</p>
+<hr>
+<p>行頭に<code>$ </code>に続けて置いたテキストはセンタリングされます（独自定義）。</p>
+<div style="text-align:center;">おしまい</div></div>
+        </section>
+      
+
+        <section class="cell markup-cell">
+          <div class="cell-meta">Markdown #4</div>
+          <div class="markup-body"></div>
+        </section>
+      
+
+<!-- コピーボタン -->
+  <script>
+  document.querySelectorAll('.code-block').forEach((block) => {
+    const pre = block.matches('pre') ? block : block.querySelector('pre');
+    const code = pre?.querySelector('code');
+    if (!pre || !code) return;
+
+    let container = block;
+    if (block.matches('pre')) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'code-block';
+      block.classList.remove('code-block');
+      block.parentNode?.insertBefore(wrapper, block);
+      wrapper.appendChild(block);
+      container = wrapper;
+    }
+    container.classList.add('has-copy-btn');
+
+    const copyIconHtml = '<i class="codicon codicon-copy" aria-hidden="true"></i>';
+    const copiedIconHtml = '<i class="codicon codicon-check" aria-hidden="true"></i>';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-btn';
+    btn.setAttribute('aria-label', 'Copy code');
+    btn.setAttribute('title', 'Copy');
+    btn.innerHTML = copyIconHtml;
+
+    let timerId;
+    btn.addEventListener('click', async () => {
+      const text = code.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+
+      btn.innerHTML = copiedIconHtml;
+      btn.setAttribute('title', 'Copied!');
+      clearTimeout(timerId);
+      timerId = setTimeout(() => {
+        btn.innerHTML = copyIconHtml;
+        btn.setAttribute('title', 'Copy');
+      }, 1500);
+    });
+
+    container.appendChild(btn);
+  });
+
+// 自動で開くdetails（一致するものを開き、それ以外は閉じる）
+document.addEventListener('DOMContentLoaded', () => {
+  const normalizePath = (p) =>
+    p.replace(/\/index\.html$/, '').replace(/\/+$/, '');
+
+  const currentPath = normalizePath(location.pathname);
+
+  document.querySelectorAll('.toc-nav details').forEach((details) => {
+    const summaryLink = details.querySelector('summary a');
+    if (!summaryLink) return;
+
+    const rawHref = summaryLink.getAttribute('href');
+    if (!rawHref || rawHref.trim() === '' || rawHref === '#') {
+      details.open = false;
+      return;
+    }
+
+    const linkPath = normalizePath(new URL(summaryLink.href).pathname);
+    details.open = linkPath === currentPath;
+  });
+});
+
+</script>
+</body>
+</html>

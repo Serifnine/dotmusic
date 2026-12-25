@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>微分音を使う.dme</title>
+  <!-- 1. CDNからCodiconsのCSSを読み込む -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vscode/codicons/dist/codicon.css"/>
+</head>
+<!--<body class="standalone">-->
+<body >
+  <!--<h1 class="doc-title">微分音を使う.dme</h1>-->
+  
+        <section class="cell markup-cell">
+          <div class="cell-meta">Markdown #1</div>
+          <div class="markup-body"><h1>微分音を使う</h1>
+<p>あたらしい響きを求めて...</p>
+<nav class="toc"><ol><li><a href="#c1-edo-命令">edo() 命令</a><ol><li><a href="#c3-edo-下でコードネームを使うと-非推奨">edo()下でコードネームを使うと（非推奨）</a><ol></ol></li><li><a href="#c5-31edoで拡張したコード音">31EDOで拡張したコード音</a><ol></ol></li></ol></li><li><a href="#c7-単独の音符に指定する">単独の音符に指定する</a><ol></ol></li><li><a href="#c8-コード構成音を変化させる">コード構成音を変化させる</a><ol></ol></li><li><a href="#c10-12-プラス-edo">12+（プラス）EDO</a><ol></ol></li></ol></nav>
+<p><strong>微分音</strong>（12平均律以外の音）を使うには三つの方法があります。</p>
+<ul>
+<li><code>edo()</code>命令で12平均律外の平均律を指定するもの</li>
+<li>単独の音符に指定するもの（バックスラッシュ（円記号）を付けて<code>0\72</code>（72平均律の意）などとする）</li>
+<li>コード構成音を変化させる記号を使うもの</li>
+</ul>
+<p>調律はいずれもMIDIピッチベンドを用いて行います。ということは、<br>MIDI1.0音源でピッチベンドはチャンネルに一つだけですから、微分音はチャンネルで単音しか鳴らせません。和音として同時に鳴る微分音は、自動で連続する別チャンネルでMIDI発信しますので、演奏には、あらかじめ想定されるチャンネルに同音色を用意しておく必要があります。</p>
+<p>例えばピアノ音源を入れた<code>ch(1)</code>（MIDIチャンネル1）で微分音を含んだ和音<code>[0 23\72 31\53]</code>を鳴らす場合、チャンネル1と同じピアノ音源を微分音のぶんだけチャンネル2と3にもセットしておかなければならないということです。</p>
+<p>もちろん使用する音源は正確にピッチベンドを表現できなければなりません。また、消音後に調律を元に戻すので、消音後に音程のある余韻が残る音色は、勝手にビッチベンドがかかるような違和感が出る場合があります。</p>
+<h2 id="c1-edo-命令">edo() 命令</h2>
+<p>&quot;<strong>EDO</strong>&quot;(Equal Divisions of an Octave)は&quot;<strong>TET</strong>&quot;(Tones Equal Temperament)とも言って、オクターブを均等に割って音律を作る「平均律」という音楽技術の略語ですが、<code>edo( x )</code>命令は12以外の x 平均律をMIDIピッチベンド機能を利用して実現します。</p>
+<p>その音符として、たとえば 19EDO（19平均律） なら、<code>0</code>から<code>18</code>までの数字を使います。<code>visualize()</code> すると、ちょっと見づらいですが音符の左肩にそれらの数字がつきます。この場合、黒鍵の塗り分けはなくなります。</p>
+<p><figure><figcaption>12平均律と19平均律</figcaption><audio controls src="../media/5_edo_1.m4a"></audio></figure></p></div>
+        </section>
+      
+
+        <section class="cell code-cell">
+          <div class="cell-meta">Code [2] · dotmusic</div>
+          <pre class="code-block"><code>visualize(0) 
+0 1 2 3 4 5 6 7 8 9 10 11 .... .... .... r....; // 12平均律
+ visualize(, 19) edo(19) 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18  .... .... .... .... ...; // 19平均律</code></pre>
+          
+        </section>
+      
+
+        <section class="cell markup-cell">
+          <div class="cell-meta">Markdown #3</div>
+          <div class="markup-body"><h3 id="c3-edo-下でコードネームを使うと-非推奨">edo()下でコードネームを使うと（非推奨）</h3>
+<p>いろいろな平均律について理論的な研究が既に存在しますが、一般的にはかなり難解ですし、私もよくわかっていません。ただ12平均律の音感を拡大するような響きが探せるか、というところに私の興味はありました。我々の耳には12音音楽さえいまだに馴染まないわけですから、さしあたって、既存の音階に近い音を使うところから始めたいと思います。</p>
+<p>まずは<code>C</code> <code>D</code> <code>E</code>... などの<strong>12平均律の音名</strong>を他平均律でも使うことにして、それらが当該他平均律のうちで12平均律の C D E ... と<strong>差が一番小さい音</strong>を指す、ということにしました。<code>edo( x )</code> 命令下でのコードネームはそれらの音で作られた和音ということになります。</p>
+<p><figure><figcaption>他平均律でのドレミとコード</figcaption><audio controls src="../media/5_edo_2.m4a"></audio></figure></p></div>
+        </section>
+      
+
+        <section class="cell code-cell">
+          <div class="cell-meta">Code [4] · dotmusic</div>
+          <pre class="code-block"><code>visualize(4)  @Doremi = { C. D. E. F. G. A. B. ^C. } @Chord ={ CM7.. Am7.. Dm7..G7.. }
+@Doremi @Chord ; // おなじみ12
+edo(19) @Doremi @Chord ; // 少しヨレてる感
+edo(29) @Doremi @Chord ; // 意外に素直な感じ
+edo(31) @Doremi @Chord ; // 純正律的？な芯のある響き
+edo(53) @Doremi @Chord ; // 12に近く聞こえる</code></pre>
+          
+        </section>
+      
+
+        <section class="cell markup-cell">
+          <div class="cell-meta">Markdown #5</div>
+          <div class="markup-body"><h3 id="c5-31edoで拡張したコード音">31EDOで拡張したコード音</h3>
+<p>31EDOは３度に使える音のバリエーションが多いのが有名です。Minor, Major のほかに、 Super Minor,  Natural,  Super Major が使えるそうなので、普通のコード進行の中でどう聞こえるか試してみましょう。</p>
+<p>他EDOでの音名<code>C</code> <code>#C</code> <code>D</code>... の<strong><em>後ろ</em></strong>にシャープ、フラットをつけて、他EDO内での音程を上下させることができます。たとえば<code>bEb</code> <code>bEbb</code>とすると、<code>bE</code>から他EDOの音律で１段階ずつ下がっていきます。</p>
+<p><figure><figcaption>31EDOの３度のバリエーション</figcaption><audio controls src="../media/5_edo_3.m4a"></audio></figure></p></div>
+        </section>
+      
+
+        <section class="cell code-cell">
+          <div class="cell-meta">Code [6] · dotmusic</div>
+          <pre class="code-block"><code>visualize(3,15) edo(31)
+ CM7...Am7...Dm7...G7...; r...
+ CM7...Am7[iib]...Dm7...G7...; r...// SuperMinor
+ CM7...Am7[ii#]...Dm7...G7...; r...// Natural
+ CM7[iib]...Am7...Dm7...G7[ii#]...; r...// Natural, SuperMajor
+ CM7[ii#]...Am7...Dm7...G7[iib]...; // SuperMajor, Natural</code></pre>
+          
+        </section>
+      
+
+        <section class="cell markup-cell">
+          <div class="cell-meta">Markdown #7</div>
+          <div class="markup-body"><p>経過音的に使うか、ジャズ的にドミナントコードで盛っていくという感じでしょうか？ Natural, SuperMajor なんかはいい感じになりそうな気もしますが...</p>
+<p>（この<code>edo()</code>による他平均律下の通常コードネーム使用というアイデアを非推奨としたのは、結局のところ実用性に乏しかったからです。12の倍数の平均律以外、ルート音からして同じ音がなく、コードが平行移動するとルートから構成音までの音程差が各々変わってくるというのですから、「平均律」の良さであるわかりやすさが消えてしまうと言う他ありません）</p>
+<h2 id="c7-単独の音符に指定する">単独の音符に指定する</h2>
+<p><code>edo()</code>ではすべての音を調律するので、MIDI1.0ピッチベンド方式下ではそのぶんの音色を用意するのが手間でした。まとめて命令するより個別の音符に指定できた方が便利ということで、音符にバックスラッシュ（円記号）を付けて、その後に平均律を指定するやり方を用意しました。</p>
+<p>例えば、72平均律の23番目の音（12平均律のEより少し低い、より協和度の高い音）であれば、<code>23\72</code>と書きます。これをC7（<code>[0 4 7 10]</code>）の3度に差し替え、7度も協和度の高い低めの音にすると、存在感あるちょっとカッコいい響きになります（次節の譜例で聞いてみてください）。<br><div class="code-block"><pre><code>[0 23\72 7 58\72]..</code></pre></div><br>このように、和音中で変化させたい音だけ他平均律の音を使うことができます。</p></div>
+        </section>
+      
+
+        <section class="cell markup-cell">
+          <div class="cell-meta">Markdown #8</div>
+          <div class="markup-body"><h2 id="c8-コード構成音を変化させる">コード構成音を変化させる</h2>
+<p>前項のように和音を角カッコの状態にして書くのも手間ですから、コードの構成音を、<strong>72平均律</strong>（<code>edoPlus(12の倍数)</code>という命令により変更可能）の音律の細かさで変化させられるようにしました。</p>
+<p>C7なら、<code>C7[iib ivbb]</code>と書けば、[0 4 7 10]（72平均律で[0 24 42 60]と同じ）のii番目とiv番目の音が、ローマ数字の右に付けたフラットb・シャープ#記号の数だけ72平均律上でステップ移動した音（[0 23\72 7 58\72]）になります。既存のコードのニュアンスを実験的に手っ取り早く変えたいときに便利です。</p>
+<p><figure><figcaption>『Can't Buy Me Love』微分音セブンスコード</figcaption><audio controls src="../media/5_cantBuyMicrotone.m4a"></audio></figure></p></div>
+        </section>
+      
+
+        <section class="cell code-cell">
+          <div class="cell-meta">Code [9] · dotmusic</div>
+          <pre class="code-block"><code>vz(4,36) tempo(175) ch(1,royalblue)  tp(-12) vel(85) ranVel(8)
+r.... Em.... Am.... Em.... Am.... Dm7.... G6....; // イントロ
+// セブンスコードをよりブルースっぽい？響きにする
+C7[~i iib ivbb].... C7[iib ivbb].... C7[~i iib ivbb].... C7[iib ivbb]....F7[~i iib ivbb].... F7[iib ivbb].... C7[~i iib ivbb].... C7[iib ivbb].... G7[iib ivbb].... r.... F7[iib ivbb].... ;
+C7[iib ivbb].... Em[~i].... Am[~i].... C7[iib ivbb]....C7[~i iib ivbb].... Em[~i].... Am[~i].... Dm7.... G6.... ; // サビ
+// カホン
+:vz(none) ch(5) tp(-12) patTim(0 100) 2.2.2.2. { 1. 1. 1 0. 1.; }*6 { 1. 0. 1. 0 (r,r,1).; }*9*rrr1*10</code></pre>
+          
+        </section>
+      
+
+        <section class="cell markup-cell">
+          <div class="cell-meta">Markdown #10</div>
+          <div class="markup-body"><h2 id="c10-12-プラス-edo">12+（プラス）EDO</h2>
+<p>このような、基本の12平均律に臨時で他の平均律から音を借りてくる手法を、微分音のカジュアルで感覚的な使用コンセプトを強調して「12+（プラス）EDO」とか「12EDO+」とか呼ぼうと思います。音が外れた印象にしかならなくてがっかりすることも多いですが、新しい音色の探求に役立ててもらえればうれしいです。</p>
+<p>いずれかのAI諸氏に訊けばすぐ教えてくれることですが、72平均律の３度・７度で協和度の高い音をリファレンスとしてここで挙げておきます（GEMINIの回答）。</p>
+<h4 id="c10-12平均律と72平均律の同音対応">12平均律と72平均律の同音対応</h4>
+<table><thead><tr><th>12平均律</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th></tr></thead><tbody><tr><td>72平均律</td><td>0</td><td>6</td><td>12</td><td>18</td><td>24</td><td>30</td><td>36</td><td>42</td><td>48</td><td>54</td><td>60</td><td>66</td></tr></tbody></table>
+<h4 id="c10-協和度の高い-3度-の音">協和度の高い「3度」の音</h4>
+<table><thead><tr><th>音程の名称</th><th>72平均律</th><th>セント値</th><th>対応する純正比</th><th>誤差</th><th>響きの特徴</th></tr></thead><tbody><tr><td>七限界短3度</td><td>16 <code>iibb</code></td><td>266.67</td><td>7 : 6（266.87）</td><td>-0.20</td><td>誤差がほぼゼロ。非常に暗くブルージーで、澄んだ響き</td></tr><tr><td>純正短3度</td><td>19 <code>ii#</code></td><td>316.67</td><td>6 : 5（315.64）</td><td>+1.03</td><td>12平均律（300）より16.67セント高く、うなりが少ない短3度</td></tr><tr><td>十一限界中立3度</td><td>21 <code>ii###</code> <code>iibbb</code></td><td>350.00</td><td>11 : 9（347.41）</td><td>+2.59</td><td>長3度と短3度のちょうど中間。アラブ音楽などの民族音階に近い</td></tr><tr><td>純正長3度</td><td>23 <code>iib</code></td><td>383.33</td><td>5 : 4（386.31）</td><td>-2.98</td><td>12平均律（400）より16.67セント低く、明るく溶け合う長3度</td></tr><tr><td>七限界長3度</td><td>26 <code>ii##</code></td><td>433.33</td><td>9 : 7（435.08）</td><td>-1.75</td><td>純正長3度よりさらに広く、力強く開放的な響き</td></tr></tbody></table>
+<p>（<code>ii</code>は短３度(18\72)か長３度(24\72)の近い方を表す）</p>
+<ul>
+<li>長3度の選び方。 通常のメジャーコード（ド・ミ・ソ）を澄んだ響きにしたい場合は 23ステップ（383.33セント） を使います。12平均律の400セント（24ステップ）よりも約3セントの誤差にまで純正律へ近づきます。</li>
+<li>短3度の選び方。 通常のマイナーコードなら 19ステップ（316.67セント）、さらに重厚で倍音に溶け込む特殊なマイナーを作りたい場合は 16ステップ（266.67セント） が極めてよく協和します。</li>
+</ul>
+<h4 id="c10-協和度の高い-7度-の音">協和度の高い「7度」の音</h4>
+<table><thead><tr><th>音程の名称</th><th>72平均律</th><th>セント値</th><th>対応する純正比</th><th>誤差</th><th>響きの特徴</th></tr></thead><tbody><tr><td>自然7度（七限界短7度）</td><td>58 <code>ivbb</code></td><td>966.67</td><td>7 : 4（968.83）</td><td>-2.16</td><td>第7倍音そのもの。ドミナント7thが驚くほど濁らずに協和する</td></tr><tr><td>大全音的短7度</td><td>61 <code>iv#</code></td><td>1016.67</td><td>9 : 5（1017.60）</td><td>-0.93</td><td>12平均律（1000）より16.67セント高く、マイナー7th等で澄みやすい</td></tr><tr><td>十一限界中立7度</td><td>63 <code>ivbbb</code> <code>iv###</code></td><td>1050.00</td><td>11 : 6（1049.36）</td><td>+0.64</td><td>第11倍音由来の音。短7度と長7度の中間で独特な浮遊感がある</td></tr><tr><td>純正長7度</td><td>65 <code>ivb</code></td><td>1083.33</td><td>15 : 8（1088.27）</td><td>-4.94</td><td>12平均律（1100）より16.67セント低い。誤差約5セントで綺麗に響く</td></tr></tbody></table>
+<p>(<code>iv</code>は短７度(60\72)か長７度(66\72)の近い方を表す)</p>
+<ul>
+<li>セブンスコード（属七）の要。 ドミナント7th（C7など）を究極に協和させたい場合、3度に 23ステップ（5:4）、5度に 42ステップ（3:2 / 700セント）、7度に 58ステップ（7:4） を組み合わせると、第4・第5・第6・第7倍音（4:5:6:7）が誤差3セント以内で揃い、まったくうなりのない和音になります。</li>
+<li>メジャー7thの場合。 長7度は12平均律の66ステップ（1100セント）だと純正比（1088.27セント）より約12セント高くなりますが、1ステップ下げた 65ステップ（1083.33セント） を選ぶことで、より倍音に馴染む響きが得られます。</li>
+</ul></div>
+        </section>
+      
+
+        <section class="cell markup-cell">
+          <div class="cell-meta">Markdown #11</div>
+          <div class="markup-body"></div>
+        </section>
+      
+
+<!-- コピーボタン -->
+  <script>
+  document.querySelectorAll('.code-block').forEach((block) => {
+    const pre = block.matches('pre') ? block : block.querySelector('pre');
+    const code = pre?.querySelector('code');
+    if (!pre || !code) return;
+
+    let container = block;
+    if (block.matches('pre')) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'code-block';
+      block.classList.remove('code-block');
+      block.parentNode?.insertBefore(wrapper, block);
+      wrapper.appendChild(block);
+      container = wrapper;
+    }
+    container.classList.add('has-copy-btn');
+
+    const copyIconHtml = '<i class="codicon codicon-copy" aria-hidden="true"></i>';
+    const copiedIconHtml = '<i class="codicon codicon-check" aria-hidden="true"></i>';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-btn';
+    btn.setAttribute('aria-label', 'Copy code');
+    btn.setAttribute('title', 'Copy');
+    btn.innerHTML = copyIconHtml;
+
+    let timerId;
+    btn.addEventListener('click', async () => {
+      const text = code.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+
+      btn.innerHTML = copiedIconHtml;
+      btn.setAttribute('title', 'Copied!');
+      clearTimeout(timerId);
+      timerId = setTimeout(() => {
+        btn.innerHTML = copyIconHtml;
+        btn.setAttribute('title', 'Copy');
+      }, 1500);
+    });
+
+    container.appendChild(btn);
+  });
+
+// 自動で開くdetails（一致するものを開き、それ以外は閉じる）
+document.addEventListener('DOMContentLoaded', () => {
+  const normalizePath = (p) =>
+    p.replace(/\/index\.html$/, '').replace(/\/+$/, '');
+
+  const currentPath = normalizePath(location.pathname);
+
+  document.querySelectorAll('.toc-nav details').forEach((details) => {
+    const summaryLink = details.querySelector('summary a');
+    if (!summaryLink) return;
+
+    const rawHref = summaryLink.getAttribute('href');
+    if (!rawHref || rawHref.trim() === '' || rawHref === '#') {
+      details.open = false;
+      return;
+    }
+
+    const linkPath = normalizePath(new URL(summaryLink.href).pathname);
+    details.open = linkPath === currentPath;
+  });
+});
+
+</script>
+</body>
+</html>

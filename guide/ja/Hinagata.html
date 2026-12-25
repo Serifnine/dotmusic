@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Japanese Guide — DotMusic Editor</title>
+  <!-- 1. CDNからCodiconsのCSSを読み込む -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@vscode/codicons/dist/codicon.css"/>
+  <link rel="stylesheet" href="../../assets/style.css" />
+  <link rel="icon" href="../../assets/favicon.png" />
+</head>
+<body>
+  <!-- 共通ヘッダー -->
+  <header class="site-header site-header--sticky">
+    <div class="container container--wide header-inner">
+      <a class="brand" href="../../index.html" aria-current="page">
+  <img src="../../assets/favicon.png" alt="" class="brand-icon">
+  <span>DotMusic Editor</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="../../guide/en/index.html">English guide</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="../../guide/ja/index.html" aria-current="page">Japanese guide</a>
+        <span class="sep" aria-hidden="true">|</span>
+        <a href="../../library/ja/index.html">Library <span class="badge-lang">JA</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 3カラムレイアウト -->
+  <div class="container container--wide doc-layout">
+    <!-- 左カラム：固定・アコーディオン目次 -->
+    <aside class="doc-sidebar" aria-label="ガイド目次">
+      <div class="sidebar-title">Contents</div>
+      <nav class="toc-nav">
+
+        <details class="toc-group">
+          <summary><a href="index.html">DotMusic Editor 日本語ガイド</a></summary>
+          <ul>
+            <li><a href="index.html#c1-導入">導入</a></li>
+            <li><a href="index.html#c1-設定-コマンドパレット-各メニューについて">設定・コマンドパレット・各メニューについて</a></li>
+            <li><a href="index.html#c1-音符を書いて演奏データを作る">音符を書いて演奏データを作る</a></li>
+            <li><a href="index.html#c3-コードネームを書いて聴く">コードネームを書いて聴く</a></li>
+            <li><a href="index.html#c5-微分音を使ってみる">微分音を使ってみる</a></li>
+            <li><a href="index.html#c7-かんたんな伴奏を作る">かんたんな伴奏を作る</a></li>
+            <li><a href="index.html#c11-免責事項">免責事項</a></li>
+          </ul>
+        </details>
+
+        <details class="toc-group">
+          <summary><a href="basicGrammer.html">DotMusic の基本文法</a></summary>
+          <ul>
+            <li><a href="basicGrammer.html#c1-文法解説の前に">文法解説の前に</a></li>
+            <li><a href="basicGrammer.html#c1-音符記号">音符記号</a></li>
+            <li><a href="basicGrammer.html#c1-ドット１つで１拍">ドット１つで１拍</a></li>
+            <li><a href="basicGrammer.html#c9-音の高さを変える">音の高さを変える</a></li>
+            <li><a href="basicGrammer.html#c11-和音-多声の書きかた">和音・多声の書きかた</a></li>
+          </ul>
+        </details>
+
+        <details class="toc-group">
+          <summary><a href="brackets.html">カッコ類について</a></summary>
+          <ul>
+            <li><a href="brackets.html#c1-波カッコ-による繰り返し">波カッコによる繰り返し</a></li>
+            <li><a href="brackets.html#c5-波カッコに名前を付けて代入する">波カッコに名前を付けて代入する</a></li>
+            <li><a href="brackets.html#c9-ランダムに音符を生成する丸カッコ">ランダムに音符を生成する丸カッコ</a></li>
+            <li><a href="brackets.html#c13-音符をまとめる山カッコ">音符をまとめる山カッコ</a></li>
+            <li><a href="brackets.html#c15-装飾音符を表現する山カッコ">装飾音符を表現する山カッコ</a></li>
+            <li><a href="brackets.html#c17-山カッコでシンコペーションを書く">山カッコでシンコペーションを書く</a></li>
+            <li><a href="brackets.html#c19-和音のカッコで簡易アルペジオ">和音のカッコで簡易アルペジオ</a></li>
+            <li><a href="brackets.html#c21-音符や休符のシャッフル">音符や休符のシャッフル</a></li>
+            <li><a href="brackets.html#c23-カッコ類まとめ">カッコ類まとめ</a></li>
+          </ul>
+        </details>
+
+        <details class="toc-group">
+          <summary><a href="chord.html">コードの使用</a></summary>
+          <ul>
+            <li><a href="chord.html#c1-コードネームを使う">コードネームを使う</a></li>
+            <li><a href="chord.html#c5-設定されたコード進行から音を取り出して使う">設定されたコード進行から音を取り出して使う</a></li>
+            <li><a href="chord.html#c7-ディグリーコードを使う">ディグリーコードを使う</a></li>
+            <li><a href="chord.html#c9-スケールから音をとる">スケールから音をとる</a></li>
+          </ul>
+        </details>
+
+        <details class="toc-group">
+          <summary><a href="visualize.html">visualize について</a></summary>
+          <ul>
+            <li><a href="visualize.html#c1-dotmusic-score-の見方">DotMusic Score の見方</a></li>
+            <li><a href="visualize.html#c3-visualize-の引数">visualize() の引数</a></li>
+            <li><a href="visualize.html#c3-音符の色">音符の色</a></li>
+            <li><a href="visualize.html#c3-譜面内にテキストを入れるいろいろなやり方">譜面内にテキストを入れるいろいろなやり方</a></li>
+            <li><a href="visualize.html#c5-追加の設定項目">追加の設定項目 </a></li>
+          </ul>
+        </details>
+
+        <details class="toc-group">
+          <summary><a href="microtone.html#">微分音を使う</a></summary>
+          <ul>
+            <li><a href="microtone.html#c1-edo-命令">edo() 命令</li>
+            <li><a href="microtone.html#c7-単独の音符に指定する">単独の音符に指定する</a></li>
+            <li><a href="microtone.html#c8-コード構成音を変化させる">コード構成音を変化させる</a></li>
+            <li><a href="microtone.html#c10-12-プラス-edo">12+（プラス）EDO</a></li>
+          </ul>
+        </details>
+
+        <details class="toc-group">
+          <summary><a href="functions.html">その他命令類</a></summary>
+          <ul>
+            <li><a href="functions.html#c1-命令類一覧">命令類一覧</a></li>
+            <li><a href="functions.html#c2-パターン設定について">パターン設定について</a></li>
+            <li><a href="functions.html#c8-ピッチベンドについて">ピッチベンドについて</a></li>
+            <li><a href="functions.html#c10-他セル演奏データ呼び出し">他セル演奏データ呼び出し</a></li>
+          </ul>
+        </details>
+
+        <div class="toc-single">
+          <a href="html.html">HTML出力について</a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- 中央カラム：記事本文 -->
+    <main class="doc-main">
+      <p class="lang-note">
+        English version is here: <a href="../en/index.html">English guide</a>
+      </p>
+
+
+
+
+    </main>
+
+    <!-- 右カラム：広告スペース（現在は空欄） -->
+    <aside class="doc-ads" aria-label="スポンサー・広告スペース">
+      <!-- 将来的に広告やバナー等を配置 -->
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container container--wide">
+      <small>DotMusic Editor</small>
+    </div>
+  </footer>
+</body>
+</html>

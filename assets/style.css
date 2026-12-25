@@ -1,0 +1,842 @@
+:root {
+  --bg: #ffffff;
+  --surface: #f6f8fa;
+  --surface-alt: #f3f4f6;
+  --card-bg: #fafbfc;
+  --text: #1f2328;
+  --muted: #57606a;
+  --border: #d0d7de;
+  --border-subtle: #e5e7eb;
+  --accent: #0969da;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.7;
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.container--wide {
+  max-width: 1360px;
+}
+
+/* ヘッダー・フッター */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-header--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 54px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.site-nav a {
+  text-decoration: none;
+  color: var(--text);
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.site-nav a:hover {
+  background: rgba(9, 105, 218, 0.08);
+  color: var(--accent);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+  font-weight: 700;
+  background: rgba(9, 105, 218, 0.1);
+}
+
+.sep {
+  color: var(--muted);
+}
+
+.badge-lang {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: #eaeef2;
+  border-radius: 999px;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 0;
+  color: var(--muted);
+}
+
+/* 3カラムレイアウト */
+.doc-layout {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr) 220px;
+  gap: 32px;
+  align-items: start;
+  padding-top: 24px;
+  padding-bottom: 64px;
+}
+
+.doc-sidebar {
+  position: sticky;
+  top: 72px;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  padding-right: 12px;
+  border-right: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+
+.sidebar-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.toc-group {
+  margin-bottom: 6px;
+}
+
+.toc-group summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.toc-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.toc-group summary::before {
+  content: "▸";
+  font-size: 0.75rem;
+  color: var(--muted);
+  transition: transform 0.15s ease;
+  flex-shrink: 0;
+}
+
+.toc-group[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.toc-group summary:hover,
+.toc-single a:hover {
+  background: rgba(9, 105, 218, 0.08);
+}
+
+.toc-group summary a,
+.toc-single a {
+  text-decoration: none;
+  color: inherit;
+  flex: 1;
+}
+
+.toc-group summary a:hover,
+.toc-single a:hover,
+.toc-group li a:hover {
+  color: var(--accent);
+}
+
+.toc-group ul {
+  list-style: none;
+  margin: 2px 0 8px 14px;
+  padding: 0 0 0 10px;
+  border-left: 1px solid var(--border);
+}
+
+.toc-group li {
+  margin: 2px 0;
+}
+
+.toc-group li a {
+  display: block;
+  padding: 3px 6px;
+  border-radius: 4px;
+  text-decoration: none;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.toc-group li a:hover {
+  background: rgba(9, 105, 218, 0.06);
+}
+
+.toc-single a {
+  display: block;
+  padding: 6px 6px 6px 18px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.doc-ads {
+  position: sticky;
+  top: 72px;
+  min-height: 250px;
+}
+
+/* 中央カラム本文＆スタンドアロン共通デザイン */
+.standalone {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+.doc-main {
+  min-width: 0;
+}
+
+.doc-main h1,
+.standalone h1 {
+  margin-top: 0;
+  padding-bottom: 0.4em;
+  border-bottom: 1px solid black;
+}
+
+.doc-main h2,
+.standalone h2 {
+  margin-top: 2em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border);
+}
+
+.doc-main h3,
+.standalone h3 {
+  margin-top: 2em;
+  padding-bottom: 0.3em;
+}
+
+.doc-main code,
+.standalone code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.doc-main .codicon,
+.standalone .codicon {
+  font-size: 1.05em;
+  vertical-align: -0.15em;
+  background-color: aliceblue;
+}
+
+.doc-main .cell,
+.standalone .cell {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 1.5rem;
+}
+
+.doc-main .markup-cell .cell-meta,
+.standalone .markup-cell .cell-meta {
+  display: none;
+}
+
+.doc-main .code-cell,
+.standalone .code-cell {
+  background: var(--surface);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  padding: 0.75rem 1rem;
+  margin: 1.25rem 0;
+}
+
+.doc-main .code-cell .cell-meta,
+.standalone .code-cell .cell-meta {
+  font-size: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+  opacity: 0.5;
+}
+
+.code-block {
+  position: relative;
+}
+
+.code-block pre {
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  overflow-x: auto;
+  margin: 0.25rem 0 0;
+}
+
+.doc-main .code-cell .code-block pre,
+.standalone .code-cell .code-block pre {
+  /*background: rgba(255, 255, 255, 0.7);*/
+  background: var(--surface);
+}
+
+.code-block pre code {
+  background: transparent;
+  border: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+/*
+.code-block.has-copy-btn > pre {
+  padding-bottom: 2.8rem;
+}
+
+.copy-btn {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.55rem;
+  z-index: 1;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  border: none;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: var(--bg);
+}
+*/
+
+.code-block[data-lang].has-copy-btn::before {
+  right: 2.8rem; /* 言語バッジがある場合にコピーボタンと重ならないよう左へずらす */
+}
+
+.copy-btn {
+  position: absolute;
+  right: 0.6rem;
+  top: 0rem;/*0.4*/
+  z-index: 1;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  border: none;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: var(--bg);
+}
+
+
+.feature-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  padding: 16px 20px;
+  margin: 24px 0;
+}
+
+.feature-box h2 {
+  margin-top: 0;
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.feature-box ul {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.feature-box li {
+  margin-bottom: 6px;
+}
+
+.doc-figure img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* レスポンシブ */
+@media (max-width: 1100px) {
+  .doc-layout {
+    grid-template-columns: 250px minmax(0, 1fr);
+  }
+  .doc-ads {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .doc-layout {
+    grid-template-columns: 1fr;
+  }
+  .doc-sidebar {
+    position: static;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+  }
+}
+
+
+/* メイン・ヒーロー・カード （表紙のカード） */
+.main-content {
+  padding: 2.25rem 1.25rem 4rem;
+}
+
+.hero {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.75rem;
+}
+
+.hero h1 {
+  margin: 0 0 0.75rem;
+  font-size: 1.75rem;
+}
+
+.hero-lead {
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+}
+
+.hero-lead-ja {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.nav-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.1rem 1.25rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.card-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(9, 105, 218, 0.1);
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  margin-bottom: 0.45rem;
+}
+
+.card h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.15rem;
+}
+
+.card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/*付けたし*/
+hr {
+  height: 0;
+  margin: 0;
+  padding-bottom: 1em;
+  border: 0;
+  border-top: 1px solid #aaaaaa;
+}
+
+ul {
+  list-style-type: circle;
+}
+
+li::marker {
+  color: #90959b;
+}
+
+/*トップページのアイコン*/
+.brand {
+  display: inline-flex;
+  align-items: center; /* アイコンと文字の縦位置を中央揃え */
+  gap: 8px;            /* アイコンと文字の間の余白 */
+  text-decoration: none;
+}
+
+.brand-icon {
+  width: 20px;         /* 文字サイズに合わせて調整してください */
+  height: 20px;
+  display: block;
+}
+
+/*アウトプットの背景を独立させる*/
+/* コードセル内のアウトプット領域の背景を独立させる */
+.code-cell .outputs,
+.code-cell .output-html {
+  background: var(--bg);
+}
+
+/* 出力エリアとコードブロックの間の余白や枠線を整える場合（任意） */
+.code-cell .outputs {
+  margin-top: 0.85rem;
+  padding: 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-subtle);
+}
+
+.code-cell .output-html {
+  border-radius: 4px;
+}
+
+.code-cell .output-html svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* 目次（TOC） */
+.toc {
+  background: var(--surface, #f6f8fa);
+  border: 1px solid var(--border, #d0d7de);
+  border-left: 4px solid var(--accent, #0969da);
+  border-radius: 8px;
+  padding: 1.1rem 1.35rem;
+  margin: 1.5rem 0 2rem;
+}
+
+/* 見出しラベルをCSSだけで添えたい場合（不要なら削除可） */
+.toc::before {
+  content: "目次";
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted, #57606a);
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border-subtle, #e5e7eb);
+}
+
+/* 最上位の番号リスト */
+.toc > ol {
+  list-style: none;
+  counter-reset: toc-item;
+  margin: 0;
+  padding: 0;
+}
+
+.toc > ol > li {
+  counter-increment: toc-item;
+  position: relative;
+  margin: 0.2rem 0;
+}
+
+.toc > ol > li > a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 0.38rem 0.6rem;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--text, #1f2328);
+  font-weight: 500;
+  line-height: 1.45;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+/* 連番バッジ */
+.toc > ol > li > a::before {
+  content: counter(toc-item, decimal-leading-zero);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--accent, #0969da);
+  background: rgba(9, 105, 218, 0.09);
+  padding: 0.1rem 0.42rem;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.toc > ol > li > a:hover {
+  background: rgba(9, 105, 218, 0.08);
+  color: var(--accent, #0969da);
+  transform: translateX(3px);
+}
+
+.toc > ol > li > a:focus-visible {
+  outline: 2px solid var(--accent, #0969da);
+  outline-offset: 2px;
+}
+
+/* 空のサブ <ol> は余白を作らない */
+.toc ol ol:empty {
+  display: none;
+}
+
+/* 将来サブ項目が入った場合のスタイル */
+.toc ol ol {
+  list-style: none;
+  margin: 0.15rem 0 0.4rem 1.85rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--border, #d0d7de);
+}
+
+.toc ol ol a {
+  display: block;
+  padding: 0.22rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.92rem;
+  color: var(--muted, #57606a);
+  text-decoration: none;
+}
+
+.toc ol ol a:hover {
+  color: var(--accent, #0969da);
+  background: rgba(9, 105, 218, 0.06);
+}
+
+/* =========================================
+   シンプルな表スタイル（.doc-main / .standalone 共通）
+   ========================================= */
+.doc-main table,
+.standalone table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.92rem;
+  background: var(--bg);
+}
+
+.doc-main th,
+.standalone th,
+.doc-main td,
+.standalone td {
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.doc-main thead th,
+.standalone thead th {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  border-top: 1px solid var(--border);
+  border-bottom: 1.5px solid var(--border);
+  white-space: nowrap;
+}
+
+.doc-main tbody tr:hover,
+.standalone tbody tr:hover {
+  background: var(--card-bg);
+}
+
+.doc-main tbody tr:last-child td,
+.standalone tbody tr:last-child td {
+  border-bottom: 1.5px solid var(--border);
+}
+
+/* スマホ・狭幅で横にはみ出す場合のスクロール対応（任意で .table-wrap を付与） */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 1.25rem 0;
+}
+
+.table-wrap table {
+  margin: 0;
+}
+
+/* =========================================
+   シンプルなリスト（.doc-main / .standalone 本文向け）
+   ========================================= */
+.doc-main ul,
+.doc-main ol,
+.standalone ul,
+.standalone ol {
+  margin: 0.75rem 0 1.15rem;
+  padding-left: 1.5rem;
+}
+
+.doc-main li,
+.standalone li {
+  margin-bottom: 0.35rem;
+  line-height: 1.7;
+}
+
+.doc-main li:last-child,
+.standalone li:last-child {
+  margin-bottom: 0;
+}
+
+/* ネスト（入れ子）時の余白とマーカー調整 */
+.doc-main li > ul,
+.doc-main li > ol,
+.standalone li > ul,
+.standalone li > ol {
+  margin: 0.3rem 0 0.4rem;
+  padding-left: 1.35rem;
+}
+
+.doc-main ul,
+.standalone ul {
+  list-style-type: circle;
+}
+
+.doc-main ul ul,
+.standalone ul ul {
+  list-style-type: circle;
+}
+
+.doc-main ul ul ul,
+.standalone ul ul ul {
+  list-style-type: circle;
+}
+
+.doc-main ol,
+.standalone ol {
+  list-style-type: decimal;
+}
+
+.doc-main li::marker,
+.standalone li::marker {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* 箇条書き内のコードや段落の詰まり防止 */
+.doc-main li > p,
+.standalone li > p {
+  margin: 0.25rem 0;
+}
+
+
+/* =========================================
+   リスト全体のシンプルな囲み線（.doc-main / .standalone 本文向け）
+   ========================================= */
+.doc-main > ul,
+.doc-main > ol,
+.standalone > ul,
+.standalone > ol,
+.doc-main .markup-body > ul,
+.doc-main .markup-body > ol,
+.standalone .markup-body > ul,
+.standalone .markup-body > ol {
+  border: 1px dashed darkgray;
+  border-radius: 6px;
+  padding: 0.75rem 1.1rem 0.75rem 2.15rem;
+  /*background: #fdf5f0;*/
+  background: transparent;
+
+}
+
+/* 囲みリストの中のネスト（入れ子）リストは枠線なしのまま維持 */
+.doc-main li > ul,
+.doc-main li > ol,
+.standalone li > ul,
+.standalone li > ol {
+  border: none;
+  border-radius: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  padding-right: 0;
+  background: transparent;
+}
+
+/*リストの行間*/
+.doc-main li,
+.standalone li {
+  margin-bottom: 0.55rem; /* 少し広げるなら 0.55rem〜0.75rem 程度で調整 */
+  line-height: 1.7;
+}
+
+.doc-main li:last-child,
+.standalone li:last-child {
+  margin-bottom: 0;
+}
+
+/* 目次内の ol は標準マーカー（1. 2. 3.）を出さない */
+.toc ol,
+.toc ol ol,
+.doc-main .toc ol,
+.standalone .toc ol {
+  list-style: none;
+}
+
+.toc li,
+.doc-main .toc li,
+.standalone .toc li {
+  list-style: none;
+}
